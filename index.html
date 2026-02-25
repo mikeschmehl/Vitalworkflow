@@ -69,22 +69,12 @@
 
     <!-- Hero Section -->
     <section class="hero" id="hero">
-        <div class="hero-bg" style="background: #f7f8fa;">
-            <!-- Original Realistic Background -->
-            <img src="assets/images/hero-bg.jpg" alt="Hero Background" class="hero-bg-img" style="z-index: 1;">
-
-            <!-- 3D Canvas Overlay -->
-            <canvas id="hero-canvas" class="hero-bg-img" style="z-index: 2; pointer-events: none;"></canvas>
-
-            <div class="hero-bg-overlay"
-                style="z-index: 3; background: linear-gradient(90deg, rgba(247,248,250, 1) 0%, rgba(247,248,250, 0.7) 50%, rgba(247,248,250, 0) 100%);">
-            </div>
-
-            <!-- Original SVG Circle -->
+        <div class="hero-bg">
+            <img src="assets/images/hero-bg.jpg" alt="Hero Background" class="hero-bg-img">
+            <div class="hero-bg-overlay"></div>
             <svg class="hero-bg-circle" width="900" height="900" viewBox="0 0 900 900" fill="none"
-                xmlns="http://www.w3.org/2000/svg"
-                style="position:absolute;left:0;top:0; z-index: 4; pointer-events: none;">
-                <circle cx="450" cy="450" r="440" stroke="var(--color-text-main)" stroke-width="2" opacity="0.1" />
+                xmlns="http://www.w3.org/2000/svg" style="position:absolute;left:0;top:0;">
+                <circle cx="450" cy="450" r="440" stroke="white" stroke-width="2" opacity="0.5" />
             </svg>
         </div>
         <div class="container hero-content">
@@ -1855,10 +1845,6 @@
             }
         });
     </script>
-
-    <!-- 3D Hero Scene -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
-    <script src="assets/js/hero_3d.js"></script>
 </body>
 
 </html>

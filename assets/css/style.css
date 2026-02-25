@@ -54,17 +54,9 @@
     min-height: 100%;
     min-width: 100%;
     object-fit: cover;
-    opacity: 0.8;
-    /* Slightly more transparent to make orb pop */
+    opacity: 0.95;
     z-index: 1;
     pointer-events: none;
-}
-
-canvas.hero-bg-img {
-    opacity: 1;
-    /* Keep canvas fully visible */
-    z-index: 2;
-    /* Ensure it is above the background image */
 }
 
 .hero-bg-overlay {
@@ -5581,79 +5573,4 @@ input:checked+.slider:before {
     .legal-content h1 {
         font-size: 32px;
     }
-}
-
-/* --- VITALWORKFLOW 3.1: AURORA GLOW & NOISE --- */
-
-.benefit-card,
-.impact-card,
-.dash-panel {
-    position: relative;
-    overflow: hidden;
-    /* ensure child elements stack correctly above the pseudo-element */
-    isolation: isolate;
-}
-
-/* Base setting for mouse vars in case JS hasn't fired yet */
-.benefit-card {
-    --mouse-x: 50%;
-    --mouse-y: 50%;
-}
-
-.impact-card {
-    --mouse-x: 50%;
-    --mouse-y: 50%;
-}
-
-.dash-panel {
-    --mouse-x: 50%;
-    --mouse-y: 50%;
-}
-
-.benefit-card::after,
-.impact-card::after,
-.dash-panel::after {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    pointer-events: none;
-    z-index: -1;
-    opacity: 0;
-    transition: opacity 0.4s ease;
-}
-
-/* Light mode cards (Benefits) */
-.benefit-card::after {
-    background: radial-gradient(800px circle at var(--mouse-x) var(--mouse-y),
-            rgba(255, 45, 143, 0.05),
-            transparent 40%);
-}
-
-/* Dark mode cards (Impact & Dashboards) */
-.impact-card::after,
-.dash-panel::after {
-    background: radial-gradient(600px circle at var(--mouse-x) var(--mouse-y),
-            rgba(34, 211, 238, 0.15),
-            transparent 40%);
-}
-
-.benefit-card:hover::after,
-.impact-card:hover::after,
-.dash-panel:hover::after {
-    opacity: 1;
-}
-
-/* Optional noise overlay for premium feel */
-.dash-panel::before,
-.impact-card::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.03'/%3E%3C/svg%3E");
-    z-index: 0;
-    mix-blend-mode: overlay;
 }
